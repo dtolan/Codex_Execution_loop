@@ -1,0 +1,23 @@
+Goal:
+Improve developer onboarding by aligning README, scripts, and commands with current repo behavior.
+
+Scope:
+- In scope: README, developer docs, script usage text
+- Out of scope: feature work unrelated to docs/maintenance
+
+Execution Rules:
+- Verify commands in docs by running them when possible.
+- Remove stale instructions and replace with current, tested commands.
+- Keep docs concise and task-oriented.
+
+Validation Each Iteration:
+- Run: markdown lint/check command if present
+- Run: script help commands to verify examples
+
+Completion Criteria:
+- All primary setup and run commands in docs are correct.
+- Script usage examples match actual argument behavior.
+- No contradictory instructions remain in onboarding docs.
+
+When all completion criteria are met, output exactly:
+TASK_COMPLETE

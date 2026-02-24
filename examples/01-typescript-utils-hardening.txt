@@ -1,0 +1,25 @@
+Goal:
+Add strong TypeScript types to all files in src/utils and remove unsafe type usage.
+
+Scope:
+- In scope: src/utils/**
+- Out of scope: public API changes outside src/utils unless required for type safety
+
+Execution Rules:
+- Review previous iteration changes before making new edits.
+- Keep changes focused; do not mix refactors unrelated to typing.
+- Avoid introducing new "any". If unavoidable, add a TODO with rationale.
+
+Validation Each Iteration:
+- Run: npm run typecheck
+- Run: npm test -- src/utils
+- If either fails, fix failures before continuing.
+
+Completion Criteria:
+- No TypeScript errors in src/utils.
+- Existing tests pass for utilities.
+- Added/updated tests for any behavior changes caused by type fixes.
+- Keep emitted output concise and actionable.
+
+When all completion criteria are met, output exactly:
+TASK_COMPLETE

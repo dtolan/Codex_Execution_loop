@@ -1,11 +1,21 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
+if "%~1"=="/?" goto :usage
+if /I "%~1"=="-h" goto :usage
+if /I "%~1"=="--help" goto :usage
+
 set "TASK_FILE=%~1"
 if "%~1"=="" set "TASK_FILE=task.txt"
 
 set "MAX_ITERATIONS=%~2"
 if "%~2"=="" set "MAX_ITERATIONS=15"
+
+where codex >nul 2>&1
+if errorlevel 1 (
+    echo Codex CLI not found. Install with: npm i -g @openai/codex
+    exit /b 2
+)
 
 if not exist "!TASK_FILE!" (
     echo Task file not found: !TASK_FILE!
@@ -49,3 +59,9 @@ goto loop
 :max_reached
 echo Max iterations reached
 exit /b 1
+
+:usage
+echo Usage: codex-loop.cmd [task-file] [max-iterations]
+echo   task-file: path to task prompt file ^(default: task.txt^)
+echo   max-iterations: positive integer ^(default: 15^)
+exit /b 0

@@ -1,0 +1,31 @@
+Goal:
+Refactor legacy auth helpers for readability while preserving behavior.
+
+Scope:
+- In scope: auth helper modules and their tests
+- Out of scope: changing auth business rules
+
+Execution Rules:
+- Refactor in phases:
+  1) add characterization tests,
+  2) extract pure helpers,
+  3) remove dead code.
+- Keep public function signatures stable unless tests prove a required change.
+- Prefer mechanical renames and extractions over logic rewrites.
+
+Validation Each Iteration:
+- Run: npm test -- auth
+- Run: npm run typecheck
+- Confirm no behavior regressions in changed modules.
+
+Stuck Handling:
+- If tests are flaky, isolate deterministic subset and continue.
+- If a refactor introduces broad breakage, revert that step and choose a narrower cut.
+
+Completion Criteria:
+- Auth helper code is clearer (smaller functions, reduced nesting, dead code removed).
+- Existing and new characterization tests pass.
+- No API behavior changes outside explicitly documented exceptions.
+
+When all completion criteria are met, output exactly:
+TASK_COMPLETE

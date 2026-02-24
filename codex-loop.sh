@@ -4,9 +4,25 @@
 
 set -u
 
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  cat <<'EOF'
+Usage: ./codex-loop.sh [task-file] [max-iterations]
+
+Arguments:
+  task-file        Path to task prompt file (default: task.txt)
+  max-iterations   Positive integer iteration cap (default: 15)
+EOF
+  exit 0
+fi
+
 TASK_FILE="${1:-task.txt}"
 MAX_ITERATIONS="${2:-15}"
 ITERATION=0
+
+if ! command -v codex >/dev/null 2>&1; then
+  echo "Codex CLI not found. Install with: npm i -g @openai/codex"
+  exit 2
+fi
 
 if [[ ! -f "$TASK_FILE" ]]; then
   echo "Task file not found: $TASK_FILE"

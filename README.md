@@ -1,6 +1,20 @@
 # Codex Execution Loop Scripts
 
-Cross-platform loop scripts for repeatedly running `codex exec` until the task is complete or a max iteration count is reached.
+Cross-platform scripts for running iterative Codex loops until the task is complete or a max iteration cap is reached.
+
+## Why This Works
+
+The loop pattern is most effective when your task prompt is:
+
+- Single-goal and scoped
+- Explicit about per-iteration validation
+- Clear about what "done" means
+- Strict about completion output (`TASK_COMPLETE`)
+
+Prompt style in this repo is based on Ralph loop guidance:
+
+- https://awesomeclaude.ai/ralph-wiggum
+- https://www.wiggum.dev/concepts/ralph-loop
 
 ## Prerequisites
 
@@ -10,13 +24,9 @@ Cross-platform loop scripts for repeatedly running `codex exec` until the task i
 npm i -g @openai/codex
 ```
 
-2. Create a task file (default: `task.txt`) with your task text:
+2. Create a task file, or use one from `examples/`.
 
-```text
-Add TypeScript types to all files in src/utils
-```
-
-## Files
+## Scripts
 
 - `codex-loop.sh` (Bash)
 - `codex-loop.ps1` (PowerShell)
@@ -24,21 +34,22 @@ Add TypeScript types to all files in src/utils
 
 All scripts:
 
-- Read task text from a file
-- Accept max iterations from command line
+- Read the base task from a file
+- Accept `max-iterations` from command line
 - Write per-iteration logs to `logs/iteration-N.log`
-- Stop early if `TASK_COMPLETE` appears in output
+- Stop early when output contains `TASK_COMPLETE`
+- Validate required inputs and that `codex` is installed
 
 ## Arguments
 
 Each script accepts:
 
-1. `task-file` (optional): path to the task text file  
+1. `task-file` (optional): path to the task prompt file  
    Default: `task.txt`
 2. `max-iterations` (optional): positive integer  
    Default: `15`
 
-If the task file is missing/empty, or max iterations is invalid, scripts exit with code `2`.
+Invalid input exits with code `2`.
 
 ## Usage
 
@@ -46,49 +57,53 @@ If the task file is missing/empty, or max iterations is invalid, scripts exit wi
 
 ```bash
 chmod +x ./codex-loop.sh
-./codex-loop.sh ./my-task.txt 20
+./codex-loop.sh ./examples/01-typescript-utils-hardening.txt 20
 ```
 
-Use defaults:
-
 ```bash
-./codex-loop.sh
+./codex-loop.sh --help
 ```
 
 ### PowerShell
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\codex-loop.ps1 .\my-task.txt 20
+powershell -ExecutionPolicy Bypass -File .\codex-loop.ps1 .\examples\01-typescript-utils-hardening.txt 20
 ```
 
-Use defaults:
-
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\codex-loop.ps1
+powershell -ExecutionPolicy Bypass -File .\codex-loop.ps1 -Help
 ```
 
 ### Windows CMD
 
 ```cmd
-.\codex-loop.cmd my-task.txt 20
+.\codex-loop.cmd .\examples\01-typescript-utils-hardening.txt 20
 ```
-
-Use defaults:
 
 ```cmd
-.\codex-loop.cmd
+.\codex-loop.cmd --help
 ```
+
+## Prompt Examples
+
+Use any of these directly as `task-file`:
+
+- `examples/task-template.txt`
+- `examples/01-typescript-utils-hardening.txt`
+- `examples/02-bugfix-with-regression-test.txt`
+- `examples/03-safe-refactor-with-checkpoints.txt`
+- `examples/04-docs-and-maintenance-sweep.txt`
 
 ## Runtime Behavior
 
-On each iteration, scripts run:
+Every iteration sends:
 
 ```text
-codex exec --full-auto --sandbox workspace-write "<task>. Review previous changes and continue. Output 'TASK_COMPLETE' when finished."
+<task-file-content>. Review previous changes and continue. Output 'TASK_COMPLETE' when finished.
 ```
 
 Exit codes:
 
 - `0`: task completed (`TASK_COMPLETE` detected)
 - `1`: max iterations reached
-- `2`: invalid input (missing/empty task file, bad iteration value)
+- `2`: invalid input (missing/empty task file, bad iteration value, or missing `codex`)

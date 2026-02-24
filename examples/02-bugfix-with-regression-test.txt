@@ -1,0 +1,28 @@
+Goal:
+Fix a production bug in order-processing where duplicate retries can create duplicate records.
+
+Scope:
+- In scope: order creation flow, idempotency checks, related tests
+- Out of scope: unrelated refactors
+
+Execution Rules:
+- Start by reproducing the bug in a failing test.
+- Implement the smallest safe fix that makes duplicate retries idempotent.
+- Preserve existing behavior for non-duplicate requests.
+
+Validation Each Iteration:
+- Run: npm test -- order
+- Run: npm run lint
+- If available, run targeted integration test for retry behavior.
+
+Stuck Handling:
+- If retry behavior is unclear, inspect existing logs and tests before changing logic.
+- If assumptions are required, state them explicitly and proceed with safest default.
+
+Completion Criteria:
+- A new regression test fails before the fix and passes after the fix.
+- Existing order-related tests remain green.
+- Duplicate retries no longer create duplicate records.
+
+When all completion criteria are met, output exactly:
+TASK_COMPLETE

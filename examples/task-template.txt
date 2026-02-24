@@ -1,0 +1,29 @@
+Goal:
+<describe the end state in one sentence>
+
+Scope:
+- <files/directories that are in scope>
+- <files/directories that are out of scope>
+
+Execution Rules:
+- Work in small, reversible steps.
+- At the start of each iteration, review the current repo state and previous log.
+- If a command is unavailable, use the closest equivalent and note that in output.
+- Prefer fixing root causes over patching symptoms.
+
+Validation Each Iteration:
+- Run: <test command>
+- Run: <lint/typecheck command>
+- Summarize what changed and what remains.
+
+Stuck Handling:
+- If blocked, explain the blocker and try a different approach next iteration.
+- Do not repeat the same failed command sequence without a change in approach.
+
+Completion Criteria:
+- <criterion 1>
+- <criterion 2>
+- <criterion 3>
+
+When all completion criteria are met, output exactly:
+TASK_COMPLETE
